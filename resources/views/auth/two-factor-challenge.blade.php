@@ -25,7 +25,7 @@
             @enderror
         </div>
 
-        <button type="submit" class="w-full bg-gray-900 text-white rounded-md py-2.5 text-sm font-medium hover:bg-gray-800 transition">
+        <button type="submit" class="w-full btn-primary w-full rounded-md py-2.5 text-sm font-medium">
             Verify & Continue
         </button>
     </form>

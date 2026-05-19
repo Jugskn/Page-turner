@@ -40,5 +40,8 @@ class DatabaseSeeder extends Seeder
         }
 
         Book::factory(20)->create();
+
+        // Lab 7 mass books only: php artisan db:seed --class=MassBookSeeder
+        // Lab 7 full dataset (10k+ books, orders, reviews): php artisan migrate:fresh --seed && php artisan db:seed --class=LabDatasetSeeder
     }
 }

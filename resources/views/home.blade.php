@@ -9,7 +9,7 @@
     <h1 class="text-3xl font-bold text-gray-900 mb-3">PageTurner Bookstore</h1>
     <p class="text-sm text-gray-500 max-w-md mx-auto mb-6">Discover and order your favorite books online.</p>
     <div class="flex justify-center gap-3">
-        <a href="{{ route('books.index') }}" class="bg-gray-900 text-white text-sm px-5 py-2 rounded-md hover:bg-gray-800 transition">Browse Books</a>
+        <a href="{{ route('books.index') }}" class="btn-primary-sm px-5 py-2 rounded-md">Browse Books</a>
         <a href="{{ route('categories.index') }}" class="border border-gray-300 text-gray-700 text-sm px-5 py-2 rounded-md hover:bg-gray-50 transition">By Category</a>
     </div>
 </section>
@@ -31,7 +31,7 @@
                         <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80" alt="{{ $book->title }}" class="w-full h-full object-cover">
                     </div>
                     <div class="p-3">
-                        <h3 class="text-sm font-semibold text-gray-900 line-clamp-1 group-hover:text-blue-600 transition">{{ $book->title }}</h3>
+                        <h3 class="text-sm font-semibold text-gray-900 line-clamp-1 group-hover:text-emerald-700 transition">{{ $book->title }}</h3>
                         <p class="text-xs text-gray-500 mt-0.5">{{ $book->author }}</p>
                         <p class="text-sm font-bold text-gray-900 mt-1">₱{{ number_format($book->price, 0) }}</p>
                     </div>

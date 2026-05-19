@@ -46,7 +46,7 @@
                 <input id="shipping_address" name="shipping_address" type="text" required class="mt-1 w-full rounded border-gray-300 text-sm" placeholder="Enter your full shipping address">
                 @error('shipping_address') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
             </div>
-            <button class="w-full bg-gray-900 text-white text-sm py-2.5 rounded-md hover:bg-gray-800 transition font-medium">Place Order</button>
+            <button class="w-full btn-primary w-full text-sm py-2.5 rounded-md font-medium">Place Order</button>
         </form>
     @else
         <div class="border border-dashed border-gray-300 rounded-lg py-10 text-center">

@@ -1,3 +1,33 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+    .pt-nav {
+        @apply bg-gradient-to-r from-emerald-900 to-white border-b border-gray-200;
+    }
+
+    .btn-primary {
+        @apply bg-emerald-700 text-white hover:bg-emerald-800 focus:ring-emerald-500 transition font-medium;
+    }
+
+    .btn-primary-sm {
+        @apply bg-emerald-700 text-white text-sm hover:bg-emerald-800 transition font-medium;
+    }
+
+    .btn-secondary {
+        @apply bg-gray-100 text-gray-700 hover:bg-gray-200 transition;
+    }
+
+    .text-accent {
+        @apply text-emerald-700 hover:text-emerald-900;
+    }
+
+    .pt-ai-panel {
+        @apply bg-white border border-emerald-200 rounded-lg;
+    }
+
+    .badge-notification {
+        @apply bg-emerald-600 text-white;
+    }
+}

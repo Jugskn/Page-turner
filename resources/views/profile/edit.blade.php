@@ -45,7 +45,7 @@
             </div>
             <form method="POST" action="{{ route('two-factor.enable') }}">
                 @csrf
-                <button type="submit" class="px-4 py-2 bg-gray-900 text-white rounded-md text-sm hover:bg-gray-800 transition">
+                <button type="submit" class="px-4 py-2 btn-primary-sm px-4 py-2 rounded-md">
                     Enable 2FA
                 </button>
             </form>

@@ -6,10 +6,19 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use OwenIt\Auditing\Contracts\Auditable;
+use OwenIt\Auditing\Auditable as AuditableTrait;
 
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable implements Auditable, MustVerifyEmail
 {
-    use HasFactory, Notifiable;
+    use AuditableTrait, HasFactory, Notifiable;
+
+    protected $auditExclude = [
+        'password',
+        'remember_token',
+        'two_factor_code',
+        'two_factor_expires_at',
+    ];
 
     protected $fillable = [
         'name',

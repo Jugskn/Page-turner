@@ -58,8 +58,24 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
+            'read' => [
+                'host' => array_values(array_filter([
+                    env('DB_READ_HOST'),
+                    env('DB_HOST', '127.0.0.1'),
+                ])),
+            ],
+            'write' => [
+                'host' => [env('DB_HOST', '127.0.0.1')],
+            ],
+            'sticky' => env('DB_STICKY', true),
+            'dump' => [
+                'dump_binary_path' => env('MYSQL_DUMP_PATH', ''),
+                'use_single_transaction' => true,
+                'timeout' => (int) env('MYSQL_DUMP_TIMEOUT', 300),
+            ],
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
+                \PDO::ATTR_PERSISTENT => filter_var(env('DB_PERSISTENT', false), FILTER_VALIDATE_BOOLEAN),
             ]) : [],
         ],
 
@@ -178,6 +194,25 @@ return [
             'backoff_cap' => env('REDIS_BACKOFF_CAP', 1000),
         ],
 
+        'session' => [
+            'url' => env('REDIS_URL'),
+            'host' => env('REDIS_HOST', '127.0.0.1'),
+            'username' => env('REDIS_USERNAME'),
+            'password' => env('REDIS_PASSWORD'),
+            'port' => env('REDIS_PORT', '6379'),
+            'database' => env('REDIS_SESSION_DB', '2'),
+            'max_retries' => env('REDIS_MAX_RETRIES', 3),
+            'backoff_algorithm' => env('REDIS_BACKOFF_ALGORITHM', 'decorrelated_jitter'),
+            'backoff_base' => env('REDIS_BACKOFF_BASE', 100),
+            'backoff_cap' => env('REDIS_BACKOFF_CAP', 1000),
+        ],
+
+    ],
+
+    'sharding' => [
+        'enabled' => filter_var(env('DB_SHARDING_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+        'key_column' => 'publication_year',
+        'connections' => [],
     ],
 
 ];

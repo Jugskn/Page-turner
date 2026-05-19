@@ -32,7 +32,7 @@
             <span class="inline-block mt-1 px-2 py-0.5 text-xs rounded-full
                 @if($order->status === 'completed') bg-green-50 text-green-700 border border-green-200
                 @elseif($order->status === 'pending') bg-yellow-50 text-yellow-700 border border-yellow-200
-                @elseif($order->status === 'shipped') bg-blue-50 text-blue-700 border border-blue-200
+                @elseif($order->status === 'shipped') bg-emerald-50 text-emerald-800 border border-emerald-200
                 @elseif($order->status === 'received') bg-indigo-50 text-indigo-700 border border-indigo-200
                 @elseif($order->status === 'paid') bg-emerald-50 text-emerald-700 border border-emerald-200
                 @elseif($order->status === 'cancelled') bg-red-50 text-red-700 border border-red-200
@@ -40,6 +40,10 @@
                 @endif
             ">{{ ucfirst($order->status) }}</span>
         </div>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-4">
+        <a href="{{ route('admin.orders.invoice', $order) }}" class="btn-primary-sm px-4 py-2 text-sm rounded-md">Download PDF Invoice</a>
     </div>
 
     <div class="bg-white border border-gray-200 rounded-lg p-5 mb-4">
@@ -53,7 +57,7 @@
                 <option value="completed" @selected($order->status === 'completed')>Completed</option>
                 <option value="cancelled" @selected($order->status === 'cancelled')>Cancelled</option>
             </select>
-            <button class="bg-gray-900 text-white text-sm px-4 py-2 rounded-md hover:bg-gray-800 transition">Update</button>
+            <button class="btn-primary-sm px-4 py-2 rounded-md">Update</button>
         </form>
     </div>
 

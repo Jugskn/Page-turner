@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Services\AuditLogger;
 use App\Notifications\TwoFactorCodeNotification;
 use App\Notifications\TwoFactorToggledNotification;
 use Illuminate\Http\RedirectResponse;
@@ -63,6 +64,8 @@ class TwoFactorController extends Controller
 
         $user->notify(new TwoFactorToggledNotification(true));
 
+        $this->auditLogger->record('two_factor_enabled', $user, [], ['enabled' => true], 'security');
+
         return back()->with('status', 'Two-factor authentication has been enabled. You will receive an OTP via email on your next login.');
     }
 
@@ -75,6 +78,8 @@ class TwoFactorController extends Controller
         $user->save();
 
         $user->notify(new TwoFactorToggledNotification(false));
+
+        $this->auditLogger->record('two_factor_disabled', $user, [], ['enabled' => false], 'security');
 
         return back()->with('status', 'Two-factor authentication has been disabled.');
     }

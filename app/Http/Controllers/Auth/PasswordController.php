@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,6 +12,10 @@ use Illuminate\Validation\Rules\Password;
 
 class PasswordController extends Controller
 {
+    public function __construct(
+        protected AuditLogger $auditLogger,
+    ) {}
+
     public function update(Request $request): RedirectResponse
     {
         $validated = $request->validateWithBag('updatePassword', [
@@ -23,6 +28,8 @@ class PasswordController extends Controller
         ]);
 
         Auth::logoutOtherDevices($validated['current_password']);
+
+        $this->auditLogger->record('password_changed', $request->user(), [], [], 'security');
 
         return back()->with('status', 'password-updated');
     }

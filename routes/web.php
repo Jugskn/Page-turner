@@ -10,6 +10,10 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\RecommendationController;
+use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\BackupController;
+use App\Http\Controllers\Admin\DataTransferController;
 use App\Http\Controllers\Auth\TwoFactorController;
 
 
@@ -109,6 +113,19 @@ Route::middleware(['auth', 'verified', '2fa'])->group(function () {
         ->name('notifications.markAsRead');
     Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
         ->name('notifications.markAllAsRead');
+
+    Route::get('/my-data/export', [DataTransferController::class, 'customerDataExport'])
+        ->name('customer.data.export');
+    Route::get('/my-reading/export', [DataTransferController::class, 'customerReadingExport'])
+        ->name('customer.reading.export');
+    Route::get('/my-orders/export', [DataTransferController::class, 'customerOrdersExport'])
+        ->name('customer.orders.export');
+    Route::get('/orders/{order}/invoice', [DataTransferController::class, 'customerOrderInvoice'])
+        ->name('customer.orders.invoice');
+
+    Route::post('/recommendations/refresh', [RecommendationController::class, 'refresh'])
+        ->middleware('throttle:ai-features')
+        ->name('recommendations.refresh');
 });
 
 
@@ -147,6 +164,31 @@ Route::middleware(['auth', 'verified', '2fa', 'role:admin'])->prefix('admin')->g
     // Update order status
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])
         ->name('admin.orders.updateStatus');
+
+    Route::get('/books/import/template', [DataTransferController::class, 'booksTemplate'])
+        ->name('admin.books.import.template');
+    Route::post('/books/import', [DataTransferController::class, 'booksImport'])
+        ->name('admin.books.import');
+    Route::post('/books/export', [DataTransferController::class, 'booksExport'])
+        ->name('admin.books.export');
+
+    Route::post('/orders/export', [DataTransferController::class, 'ordersExport'])
+        ->name('admin.orders.export');
+    Route::get('/orders/{order}/invoice', [DataTransferController::class, 'orderInvoice'])
+        ->name('admin.orders.invoice');
+    Route::get('/reports/daily-sales', [DataTransferController::class, 'dailySalesReport'])
+        ->name('admin.reports.daily-sales');
+
+    Route::post('/users/import', [DataTransferController::class, 'usersImport'])
+        ->name('admin.users.import');
+    Route::get('/users/export', [DataTransferController::class, 'usersExport'])
+        ->name('admin.users.export');
+
+    Route::get('/audits', [AuditLogController::class, 'index'])->name('admin.audits.index');
+    Route::get('/audits/export', [AuditLogController::class, 'export'])->name('admin.audits.export');
+    Route::get('/audits/{audit}', [AuditLogController::class, 'show'])->name('admin.audits.show');
+
+    Route::post('/backup/run', [BackupController::class, 'run'])->name('admin.backup.run');
 });
 
 

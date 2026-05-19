@@ -9,7 +9,7 @@
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col font-sans antialiased">
 
-    <nav class="bg-gradient-to-r from-red-900 to-white border-b border-gray-200">
+    <nav class="pt-nav">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
             <a href="{{ route('home') }}" class="text-lg font-bold text-white flex items-center gap-1.5">
                 <span>PageTurner</span>
@@ -59,7 +59,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                                 </svg>
                                 @if($unreadCount > 0)
-                                    <span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center leading-none">{{ $unreadCount > 9 ? '9+' : $unreadCount }}</span>
+                                    <span class="absolute -top-1.5 -right-1.5 badge-notification text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center leading-none">{{ $unreadCount > 9 ? '9+' : $unreadCount }}</span>
                                 @endif
                             </button>
 
@@ -69,13 +69,13 @@
                                     @if($unreadCount > 0)
                                         <form method="POST" action="{{ route('notifications.markAllAsRead') }}">
                                             @csrf
-                                            <button type="submit" class="text-xs text-blue-600 hover:underline">Mark all read</button>
+                                            <button type="submit" class="text-xs text-emerald-700 hover:underline">Mark all read</button>
                                         </form>
                                     @endif
                                 </div>
                                 <div class="max-h-72 overflow-y-auto divide-y divide-gray-100">
                                     @forelse(auth()->user()->notifications->take(8) as $notification)
-                                        <div class="px-4 py-3 text-xs {{ $notification->read_at ? 'bg-white' : 'bg-blue-50' }}">
+                                        <div class="px-4 py-3 text-xs {{ $notification->read_at ? 'bg-white' : 'bg-emerald-50' }}">
                                             <p class="text-gray-800 leading-relaxed">
                                                 {{ $notification->data['message'] ?? 'You have a new notification.' }}
                                             </p>
@@ -85,7 +85,7 @@
                                         <div class="px-4 py-6 text-center text-xs text-gray-400">No notifications yet.</div>
                                     @endforelse
                                 </div>
-                                <a href="{{ route('notifications.index') }}" class="block text-center px-4 py-2.5 text-xs font-medium text-blue-600 hover:bg-gray-50 border-t border-gray-100">View all notifications</a>
+                                <a href="{{ route('notifications.index') }}" class="block text-center px-4 py-2.5 text-xs font-medium text-emerald-700 hover:bg-gray-50 border-t border-gray-100">View all notifications</a>
                             </div>
                         </div>
                         <span class="text-gray-300">|</span>

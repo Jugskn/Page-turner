@@ -17,7 +17,7 @@
                     <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400&q=80" alt="{{ $book->title }}" class="w-full h-full object-cover">
                 </div>
                 <div class="p-3">
-                    <h2 class="text-sm font-semibold text-gray-900 line-clamp-1 group-hover:text-blue-600 transition">{{ $book->title }}</h2>
+                    <h2 class="text-sm font-semibold text-gray-900 line-clamp-1 group-hover:text-emerald-700 transition">{{ $book->title }}</h2>
                     <p class="text-xs text-gray-500 mt-0.5">{{ $book->author }}</p>
                     <p class="text-sm font-bold text-gray-900 mt-1">₱{{ number_format($book->price, 0) }}</p>
                 </div>

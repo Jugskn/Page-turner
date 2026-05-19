@@ -9,7 +9,7 @@
         @if(auth()->user()->unreadNotifications->count() > 0)
             <form method="POST" action="{{ route('notifications.markAllAsRead') }}">
                 @csrf
-                <button type="submit" class="text-sm text-blue-600 hover:underline">Mark all as read</button>
+                <button type="submit" class="text-sm text-emerald-700 hover:underline">Mark all as read</button>
             </form>
         @endif
     </div>
@@ -17,10 +17,10 @@
     @if($notifications->isNotEmpty())
         <div class="bg-white border border-gray-200 rounded-lg divide-y divide-gray-100 overflow-hidden">
             @foreach($notifications as $notification)
-                <div class="px-5 py-4 flex items-start gap-4 {{ $notification->read_at ? 'bg-white' : 'bg-blue-50' }}">
+                <div class="px-5 py-4 flex items-start gap-4 {{ $notification->read_at ? 'bg-white' : 'bg-emerald-50' }}">
                     <div class="flex-shrink-0 mt-0.5">
                         @if(! $notification->read_at)
-                            <span class="block w-2 h-2 rounded-full bg-blue-500"></span>
+                            <span class="block w-2 h-2 rounded-full bg-emerald-500"></span>
                         @else
                             <span class="block w-2 h-2 rounded-full bg-gray-300"></span>
                         @endif

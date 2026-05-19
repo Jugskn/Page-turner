@@ -11,6 +11,12 @@
         @csrf
 
         <div>
+            <label for="isbn" class="block text-xs font-medium text-gray-600">ISBN (10 or 13 digits)</label>
+            <input id="isbn" name="isbn" type="text" value="{{ old('isbn') }}" class="mt-1 w-full rounded border-gray-300 text-sm">
+            @error('isbn') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+        </div>
+
+        <div>
             <label for="title" class="block text-xs font-medium text-gray-600">Title</label>
             <input id="title" name="title" type="text" value="{{ old('title') }}" required class="mt-1 w-full rounded border-gray-300 text-sm">
             @error('title') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
@@ -29,6 +35,12 @@
         </div>
 
         <div>
+            <label for="stock" class="block text-xs font-medium text-gray-600">Stock</label>
+            <input id="stock" name="stock" type="number" min="0" value="{{ old('stock', 0) }}" required class="mt-1 w-full rounded border-gray-300 text-sm">
+            @error('stock') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+        </div>
+
+        <div>
             <label for="category_id" class="block text-xs font-medium text-gray-600">Category</label>
             <select id="category_id" name="category_id" class="mt-1 w-full rounded border-gray-300 text-sm">
                 @foreach($categories as $category)
@@ -44,7 +56,7 @@
             @error('description') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
         </div>
 
-        <button class="bg-gray-900 text-white text-sm px-5 py-2 rounded-md hover:bg-gray-800 transition">Save</button>
+        <button class="btn-primary-sm px-5 py-2 rounded-md">Save</button>
     </form>
 </div>
 

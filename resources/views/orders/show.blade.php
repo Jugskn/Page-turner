@@ -19,7 +19,7 @@
             @php
                 $badgeClass = match($order->status) {
                     'completed' => 'bg-green-50 text-green-700 border-green-200',
-                    'shipped' => 'bg-blue-50 text-blue-700 border-blue-200',
+                    'shipped' => 'bg-emerald-50 text-emerald-800 border-emerald-200',
                     'cancelled' => 'bg-red-50 text-red-700 border-red-200',
                     default => 'bg-gray-50 text-gray-600 border-gray-200',
                 };
@@ -38,11 +38,14 @@
 
     {{-- Action Buttons --}}
     <div class="mb-4 flex flex-wrap gap-2">
+        <a href="{{ route('customer.orders.invoice', $order) }}" class="px-4 py-2 bg-gray-100 text-gray-700 text-sm font-semibold rounded-md hover:bg-gray-200 transition">
+            Download Invoice (PDF)
+        </a>
         @if ($order->status === 'shipped')
             <form method="POST" action="{{ route('orders.receive', $order) }}">
                 @csrf
                 @method('PATCH')
-                <button type="submit" class="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-md hover:bg-blue-700 shadow-sm transition">
+                <button type="submit" class="px-4 py-2 btn-primary-sm text-sm font-semibold rounded-md hover:bg-emerald-800 shadow-sm transition">
                     Order Received
                 </button>
             </form>
@@ -59,7 +62,7 @@
                 $orderBookIds = $order->items->pluck('book_id')->toArray();
                 $allReviewed = !empty($orderBookIds) && empty(array_diff($orderBookIds, $reviewedBookIds));
             @endphp
-            <a href="{{ route('orders.review', $order) }}" class="px-4 py-2 bg-gray-900 text-white text-sm font-semibold rounded-md hover:bg-gray-800 shadow-sm transition">
+            <a href="{{ route('orders.review', $order) }}" class="px-4 py-2 btn-primary-sm px-4 py-2 text-sm font-semibold rounded-md shadow-sm">
                 {{ $allReviewed ? 'Edit Review' : 'Write a Review' }}
             </a>
             <form method="POST" action="{{ route('orders.buyAgain', $order) }}">

@@ -31,7 +31,7 @@
                         <p class="text-sm font-semibold text-gray-900">{{ $item->book->title ?? 'Deleted Book' }}</p>
                         <p class="text-xs text-gray-500">by {{ $item->book->author ?? 'Unknown' }}</p>
                         @if ($existing)
-                            <p class="text-xs text-blue-600 mt-0.5">Editing your review</p>
+                            <p class="text-xs text-emerald-700 mt-0.5">Editing your review</p>
                         @endif
                     </div>
                 </div>
@@ -63,7 +63,7 @@
             </div>
         @endforeach
 
-        <button type="submit" class="w-full bg-gray-900 text-white rounded-md py-2.5 text-sm font-medium hover:bg-gray-800 transition">
+        <button type="submit" class="w-full btn-primary w-full rounded-md py-2.5 text-sm font-medium">
             {{ $isEditing ? 'Update Reviews' : 'Submit Reviews' }}
         </button>
     </form>

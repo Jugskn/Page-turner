@@ -20,7 +20,7 @@
             <h1 class="text-2xl font-bold text-gray-900">My Account</h1>
             <p class="text-sm text-gray-500 mt-1">Welcome back, {{ $user->name }}!</p>
         </div>
-        <a href="{{ route('profile.edit') }}" class="px-4 py-2 bg-gray-900 text-white rounded-md text-sm hover:bg-gray-800 transition">
+        <a href="{{ route('profile.edit') }}" class="btn-primary-sm px-4 py-2 rounded-md">
             Profile &amp; Security Settings
         </a>
     </div>
@@ -56,6 +56,8 @@
         </div>
     </div>
 
+    @include('dashboard.partials.ai-recommendations')
+
     {{-- Order Summary --}}
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white border border-gray-200 rounded-lg p-5">
@@ -79,7 +81,7 @@
             </div>
             @if ($recentOrders->isEmpty())
                 <p class="text-sm text-gray-400">You haven't placed any orders yet.</p>
-                <a href="{{ route('books.index') }}" class="mt-2 inline-block text-sm text-blue-600 hover:underline">Browse books</a>
+                <a href="{{ route('books.index') }}" class="mt-2 inline-block text-sm text-emerald-700 hover:underline">Browse books</a>
             @else
                 <div class="space-y-3">
                     @foreach ($recentOrders as $order)
@@ -94,7 +96,7 @@
                                     @php
                                         $badge = [
                                             'pending' => 'bg-yellow-100 text-yellow-700',
-                                            'paid' => 'bg-blue-100 text-blue-700',
+                                            'paid' => 'bg-blue-100 text-emerald-800',
                                             'shipped' => 'bg-indigo-100 text-indigo-700',
                                             'completed' => 'bg-green-100 text-green-700',
                                             'cancelled' => 'bg-red-100 text-red-700',
@@ -170,6 +172,9 @@
             <a href="{{ route('books.index') }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm hover:bg-gray-200 transition">Browse Books</a>
             <a href="{{ route('orders.index') }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm hover:bg-gray-200 transition">Order History</a>
             <a href="{{ route('profile.edit') }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm hover:bg-gray-200 transition">Profile &amp; Security Settings</a>
+            <a href="{{ route('customer.data.export') }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm hover:bg-gray-200 transition">Export My Data (JSON)</a>
+            <a href="{{ route('customer.orders.export') }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm hover:bg-gray-200 transition">Export My Order History</a>
+            <a href="{{ route('customer.reading.export') }}" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm hover:bg-gray-200 transition">Export Reading History</a>
         </div>
     </div>
 </div>

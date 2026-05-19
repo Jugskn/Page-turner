@@ -4,17 +4,26 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use App\Models\Category;
+use App\Models\ImportLog;
 use App\Http\Requests\StoreBookRequest;
 use App\Http\Requests\UpdateBookRequest;
+use App\Repositories\BookRepository;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
     use AuthorizesRequests;
 
-    public function index()
+    public function __construct(
+        protected BookRepository $books,
+    ) {}
+
+    public function index(Request $request)
     {
-        $books = Book::where('status', 'available')->latest()->paginate(8);
+        $books = $request->filled('cursor')
+            ? $this->books->catalogCursor($request->integer('category_id') ?: null, 8)
+            : $this->books->catalogPaginated($request->integer('category_id') ?: null, 8);
 
         return view('books.index', compact('books'));
     }
@@ -31,8 +40,9 @@ class BookController extends Controller
         $this->authorize('create', Book::class);
 
         $books = Book::with('category')->latest()->paginate(15);
+        $recentImports = ImportLog::where('type', 'books')->latest()->limit(5)->get();
 
-        return view('admin.books.index', compact('books'));
+        return view('admin.books.index', compact('books', 'recentImports'));
     }
 
     public function create()
@@ -48,7 +58,9 @@ class BookController extends Controller
     {
         $this->authorize('create', Book::class);
 
-        Book::create($request->validated());
+        $data = $request->validated();
+        $data['status'] = ($data['stock'] ?? 0) > 0 ? 'available' : 'sold';
+        Book::create($data);
 
         return redirect()->route('admin.books.index')
             ->with('status', 'Book created successfully.');
@@ -67,7 +79,12 @@ class BookController extends Controller
     {
         $this->authorize('update', $book);
 
-        $book->update($request->validated());
+        $data = $request->validated();
+        if (isset($data['stock'])) {
+            $data['status'] = $data['stock'] > 0 ? 'available' : 'sold';
+            $data['is_active'] = $data['status'] === 'available';
+        }
+        $book->update($data);
 
         return redirect()->route('admin.books.index')
             ->with('status', 'Book updated successfully.');
@@ -87,8 +104,10 @@ class BookController extends Controller
     {
         $this->authorize('update', $book);
 
+        $available = $book->status !== 'available';
         $book->update([
-            'status' => $book->status === 'available' ? 'sold' : 'available',
+            'status' => $available ? 'available' : 'sold',
+            'is_active' => $available,
         ]);
 
         return redirect()->route('admin.books.index')

@@ -16,7 +16,7 @@
             @error('name') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
         </div>
 
-        <button class="bg-gray-900 text-white text-sm px-5 py-2 rounded-md hover:bg-gray-800 transition">Save</button>
+        <button class="btn-primary-sm px-5 py-2 rounded-md">Save</button>
     </form>
 </div>
 

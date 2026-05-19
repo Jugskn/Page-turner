@@ -28,7 +28,7 @@
                         @csrf
                         <label for="quantity" class="text-xs text-gray-500">Qty</label>
                         <input id="quantity" type="number" name="quantity" value="1" min="1" class="w-16 rounded border-gray-300 text-sm">
-                        <button class="bg-gray-900 text-white text-sm px-4 py-2 rounded-md hover:bg-gray-800 transition">Add to Cart</button>
+                        <button class="btn-primary-sm px-4 py-2 rounded-md">Add to Cart</button>
                     </form>
                 @endauth
             </div>
